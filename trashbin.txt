@@ -1,0 +1,6 @@
+=> (
+ 
+const Card = ({ icon, title, value }: { icon: React.ReactNode, title: string, value: string | number })
+ 
+*/}
+ 

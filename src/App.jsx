@@ -6,6 +6,7 @@ import LabourManager from './pages/Labours/AllLabours';
 import AllAttendance from './pages/attendance/Allattendance';
 import LoginPage from './pages/login';
 import ProtectedRoute from './components/ProtectedRoute';
+import AllSalaries from './pages/salary/salary';
 // Import other pages like Salary, Reports, Categories, Admin as needed
 
 function App() {
@@ -33,7 +34,7 @@ function App() {
           <Route path="/labours" element={<LabourManager />} />
           <Route path="/attendance" element={<AllAttendance />} />
           {/* Add other routes similarly */}
-          {/* <Route path="/salary" element={<Salary />} /> */}
+          <Route path="/salary" element={<AllSalaries />} /> 
           {/* <Route path="/categories" element={<Categories />} /> */}
           {/* <Route path="/reports" element={<Reports />} /> */}
           {/* <Route path="/admin" element={<AdminSettings />} /> */}
