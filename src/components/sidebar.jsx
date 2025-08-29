@@ -11,13 +11,8 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { FC } from "react";
-import { useUser } from "../context/UserContext"; // ✅ Correct import
+import { useUser } from "../context/UserContext";
 import { useNavigate } from "react-router-dom";
-interface SidebarProps {
-  isOpen: boolean;
-  setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
-}
 
 const menuItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
@@ -29,15 +24,15 @@ const menuItems = [
   { icon: Settings, label: "Settings", path: "/admin" },
 ];
 
-const Sidebar: FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
-  const { user } = useUser(); // ✅ Access user from context
+function Sidebar({ isOpen, setIsOpen }) {
+  const { user } = useUser();
   const navigate = useNavigate();
 
   const logout = async () => {
     try {
       const response = await fetch("https://www.test.scorpionlogistics.qa/api/logout.php", {
         method: "POST",
-        credentials: "include", // for cookie/session-based auth
+        credentials: "include",
       });
 
       const data = await response.json();
@@ -145,6 +140,7 @@ const Sidebar: FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
       </div>
     </div>
   );
-};
+}
 
 export default Sidebar;
+import React from "react";
